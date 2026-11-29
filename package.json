@@ -1,0 +1,26 @@
+{
+  "name": "marketing-lab-desktop",
+  "version": "1.0.0",
+  "description": "Marketing Lab – narzędzie do analizy krótkich filmów i planowania marketingu TikTok / Instagram",
+  "main": "main.js",
+  "author": "Marketing Lab",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --publish never",
+    "check": "node --check main.js && node --check preload.js && node --check app.js && node --check logic.js && node tests/logic.test.js && node tests/ui-smoke.test.js"
+  },
+  "devDependencies": {
+    "electron": "38.0.0",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "pl.marketinglab.desktop",
+    "productName": "Marketing Lab",
+    "directories": {"output":"dist"},
+    "files": ["main.js", "preload.js", "index.html", "styles.css", "logic.js", "app.js", "assets/**/*"],
+    "asar": true,
+    "win": {"target": [{"target":"nsis","arch":["x64"]}], "artifactName": "Marketing-Lab-Setup-${version}.exe", "icon": "assets/icon.ico"},
+    "nsis": {"oneClick": true, "perMachine": false, "createDesktopShortcut": true, "createStartMenuShortcut": true, "shortcutName": "Marketing Lab"}
+  }
+}

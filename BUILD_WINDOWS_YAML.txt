@@ -1,0 +1,34 @@
+name: Marketing Lab - Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["main", "master"]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Pobierz projekt
+        uses: actions/checkout@v4
+
+      - name: Ustaw Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Zainstaluj zaleznosci
+        run: npm install --no-audit --no-fund
+
+      - name: Sprawdz logike i skladnie
+        run: npm run check
+
+      - name: Zbuduj instalator EXE
+        run: npm run dist
+
+      - name: Udostepnij instalator
+        uses: actions/upload-artifact@v4
+        with:
+          name: Marketing-Lab-Windows-EXE
+          path: dist/*.exe
+          if-no-files-found: error

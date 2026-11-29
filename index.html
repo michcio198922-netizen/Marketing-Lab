@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' file: blob:; style-src 'self'; script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'"/>
+  <title>Marketing Lab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon">M<span>✳</span></div><div><div class="brand-title">MARKETING <b>LAB</b></div><div class="brand-subtitle">CONTENT WORKSPACE</div></div></div>
+      <div class="navgroup-title">PRZESTRZEŃ ROBOCZA</div>
+      <nav id="sidebar-nav">
+        <button data-nav="dashboard" class="navitem active"><span class="navico">◫</span> Pulpit <span class="navarrow">›</span></button>
+        <button data-nav="decoder" class="navitem"><span class="navico">◎</span> Viral Decoder <span class="navarrow">›</span></button>
+        <button data-nav="hooks" class="navitem"><span class="navico">✦</span> Hook Master <span class="navarrow">›</span></button>
+        <button data-nav="analyzer" class="navitem"><span class="navico">▥</span> Content Analyzer <span class="navarrow">›</span></button>
+        <button data-nav="library" class="navitem"><span class="navico">▤</span> Biblioteka <span class="navarrow">›</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="free-badge"><span class="free-dot"></span> WERSJA OFFLINE</div>
+        <div class="sidebar-note">TikTok + Instagram<br/>Bez AI, API i subskrypcji.</div>
+        <button class="sidebar-link" data-action="export-backup">↥ &nbsp; Eksportuj backup</button>
+        <button class="sidebar-link" data-action="import-backup">↧ &nbsp; Importuj backup</button>
+        <div class="build-version">MARKETING LAB &nbsp; v1.0</div>
+      </div>
+    </aside>
+    <div class="workarea">
+      <header class="topbar"><div class="breadcrumbs">WORKSPACE <span>/</span> <b id="crumb">PULPIT</b></div><div class="topbar-right"><span class="status-pip"></span><span id="save-status">Dane lokalne</span><button class="top-help" data-action="help" title="Jak działa aplikacja?">?</button></div></header>
+      <main id="view" class="view"></main>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="modal-root"></div>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
